@@ -1,0 +1,180 @@
+# formalization.yaml v0.4
+version: "v0.4"
+
+
+project:
+
+  name: "W(3,8) = 58: a Lean proof of a van der Waerden number"
+
+  description: >-
+    A Lean 4 proof that the van der Waerden number W(3,8) equals 58: every red/blue colouring of
+    1..58 contains a red 3-term arithmetic progression or a blue 8-term arithmetic progression,
+    and an explicit colouring of 1..57 avoids both. The upper bound is an exhaustive search tree
+    (1,023,238 nodes) whose correctness is proved in Lean and whose 836 leaves are closed by kernel
+    evaluation (decide +kernel).
+
+  authors:
+
+    - "Kevin Buehler (GitHub: Kbuehler17), with AI assistance"
+
+  license: "Apache-2.0"
+
+  responsible_maintainers:
+
+    - "Kevin Buehler (GitHub: Kbuehler17)"
+
+
+classification:
+
+  arxiv: ["math.CO"]
+
+  msc2020: ["05D10", "11B25"]
+
+
+sources:
+
+  - title: "On the van der Waerden numbers w(2;3,t)"
+
+    authors:
+
+      - "Tanbir Ahmed"
+
+      - "Oliver Kullmann"
+
+      - "Hunter Snevily"
+
+    type: "article"
+
+    id: "Discrete Applied Mathematics 174 (2014), 27-51"
+
+    relationship: "formalizes"
+
+    note: >-
+      The value w(2;3,8) = 58 is a known result computed by SAT-style search.
+      This project re-proves it in Lean with its own search procedure and its own correctness
+      proof; it does not translate the authors' code or certificates.
+
+    license: "unknown"
+
+    author_endorsement: "not-contacted"
+
+  - title: "Ben Green, 100 open problems, Problem 14 (W(3,k))"
+
+    type: "web post"
+
+    relationship: "background"
+
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
+
+
+related_formalizations:
+
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/14.lean"
+
+    relationship: "other"
+
+    note: >-
+      The statement W_3_8 : W 3 8 = 58 and the definitions of W and
+      mixedMonoAPGuaranteeSet in Challenge.lean are copied from this file (stated there with
+      sorry). Set.IsAPOfLength is copied from
+      FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean in the same repository.
+
+  - id: "https://github.com/Kbuehler17/vdw-3-7-lean"
+
+    relationship: "other"
+
+    note: "Earlier proof of W 3 7 = 46 by the same method and the same maintainer."
+
+
+status:
+
+  scope: >-
+    Formalizes exactly W 3 8 = 58 for the definition W k r = sInf of the set of N
+    such that every 2-colouring of 1..N (colour 0 or 1) has a colour-0 AP of length k or a
+    colour-1 AP of length r. Nothing weaker is proved and no hypotheses are added. The statement
+    is for the two-colour, off-diagonal case only.
+
+  sorry_count: 0
+
+  sorry_in_definitions: 0
+
+  axioms: []
+
+
+automation:
+
+  methods:
+
+    - method: "agent"
+
+      models: []
+
+      framework: "An AI agent run through Muse, acting for the submitter"
+
+      tool_setup: >-
+        An autonomous AI coding agent with a Lean 4 / Mathlib toolchain adapted the W(3,7)
+        search procedure and correctness proof to the new parameters, generated the decomposition
+        into kernel-checked leaves with a script, and did the packaging. Exact model names were
+        not recorded.
+
+      cost:
+
+        wall_time: "several hours of agent time, most of it Lean kernel builds"
+
+        spend_usd: "not tracked"
+
+        hardware: "small cloud sandbox (1.5 CPUs, 6 GB RAM), API-only models"
+
+      prompting_notes: "The submitter asked for an agent to work on a formalization of a Formal Conjectures statement; no proof text was supplied."
+
+  spend_usd: "not tracked"
+
+  notes: >-
+    The proof was written by an AI agent. The statement was copied from formal-conjectures, not
+    written by the agent. Correctness rests on the Lean kernel (and the NanoDa and con-ron kernels
+    via Comparator), not on human reading of the proof terms.
+
+
+fidelity:
+
+  divergences: >-
+    None known. The informal result is w(2;3,8) = 58 in the notation of the
+    source, and the formal W uses the formal-conjectures definition, which quantifies over all
+    colourings Icc 1 N -> Fin 2 and uses Set.IsAPOfLength.
+
+
+review:
+
+  status: "self-assessed"
+
+  reviewers:
+
+    - "none"
+
+  notes: >-
+    Mechanical checks: lake build succeeds and the theorem depends only on propext,
+    Classical.choice and Quot.sound and lake comparator accepts Solution against Challenge under the Lean, NanoDa and con-ron
+    kernels (run locally one kernel at a time). No independent human mathematical review has been performed. The statements were
+    audited by comparison with the formal-conjectures source.
+
+
+alignment:
+
+  namespace: "Green14"
+
+  statements:
+
+    - source: "W(3,8) = 58 (Ahmed-Kullmann-Snevily 2014; Green, 100 open problems, #14)"
+
+      lean: "Green14.W_3_8"
+
+      module: "Challenge"
+
+      status: "proved"
+
+      note: "Proof in Solution via VdW38.Main (Green14.W_3_8_aux)."
+
+
+acknowledgements: >-
+  Lean 4, Mathlib and the formal-conjectures project (Google DeepMind) for the statement and AP
+  library. Palomar for the Comparator tooling.

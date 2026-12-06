@@ -1,0 +1,1 @@
+{"challenge_module":"Challenge","definition_names":["Set.IsAPOfLengthWith","Set.IsAPOfLength","Green14.mixedMonoAPGuaranteeSet","Green14.W"],"enable_nanoda":true,"permitted_axioms":["propext","Quot.sound","Classical.choice"],"solution_module":"Solution","theorem_names":["Green14.W_3_8"]}
