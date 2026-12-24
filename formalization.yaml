@@ -47,7 +47,7 @@ sources:
 
     id: "Discrete Applied Mathematics 174 (2014), 27-51"
 
-    relationship: "formalizes"
+    relationship: "independently-proves"
 
     note: >-
       The value w(2;3,8) = 58 is a known result computed by SAT-style search.
