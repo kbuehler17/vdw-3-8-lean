@@ -33,6 +33,29 @@ classification:
 
 sources:
 
+  - title: "Some new Van der Waerden numbers"
+
+    authors:
+
+      - "Michael D. Beeler"
+
+      - "Patrick E. O'Neil"
+
+    type: "article"
+
+    id: "doi:10.1016/0012-365X(79)90090-6"
+
+    relationship: "independently-proves"
+
+    note: >-
+      Original computation of w(2;3,8) = 58, published in Discrete Mathematics 28 (1979),
+      135-146. This project re-proves the value in Lean using its own search procedure
+      and correctness proof, without translating the original computation.
+
+    license: "unknown"
+
+    author_endorsement: "not-contacted"
+
   - title: "On the van der Waerden numbers w(2;3,t)"
 
     authors:
@@ -47,12 +70,11 @@ sources:
 
     id: "Discrete Applied Mathematics 174 (2014), 27-51"
 
-    relationship: "independently-proves"
+    relationship: "background"
 
     note: >-
-      The value w(2;3,8) = 58 is a known result computed by SAT-style search.
-      This project re-proves it in Lean with its own search procedure and its own correctness
-      proof; it does not translate the authors' code or certificates.
+      Table 1 is a later reference for w(2;3,8) = 58; the original computation is due to
+      Beeler and O'Neil (1979).
 
     license: "unknown"
 
