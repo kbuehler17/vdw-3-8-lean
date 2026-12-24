@@ -1,0 +1,16 @@
+name: Palomar preflight (W(3,8))
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@ddcc35916cb3ba495cec18927839d9370e07e5b3
+    with:
+      repository: kbuehler17/vdw-3-8-lean
+      commit: ${{ github.sha }}
+      pipeline_commit: ddcc35916cb3ba495cec18927839d9370e07e5b3
+      request_id: w38preflt001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
